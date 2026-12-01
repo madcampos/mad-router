@@ -48,9 +48,10 @@
 		"access": "public"
 	},
 	"scripts": {
-		"prepublishOnly": "pnpm run build",
 		"build": "tsc",
 		"postbuild": "node scripts/build.ts",
+		"prepublish": "pnpm run build",
+		"publish": "pnpm publish",
 		"format": "dprint fmt",
 		"typecheck": "tsc --noEmit",
 		"lint:js": "oxlint --fix",
