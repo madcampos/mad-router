@@ -39,7 +39,7 @@
 		"typecheck": "tsc --noEmit",
 		"lint:js": "oxlint --fix",
 		"lint": "pnpm run typecheck && pnpm run lint:js",
-		"version": "npm version --sign-git-tag --message \"chore: update package version\"",
+		"version": "pnpm version --sign-git-tag --message \"chore: update package version\"",
 		"postversion": "changelog --output \"docs/changelog\" --push --create-release",
 		"update": "update",
 		"test": "vitest"
