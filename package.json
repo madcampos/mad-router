@@ -10,6 +10,9 @@
 	"author": "madcampos",
 	"license": "LGPL-3.0",
 	"type": "module",
+	"engines": {
+		"node": ">=26"
+	},
 	"devEngines": {
 		"runtime": {
 			"name": "node",
@@ -27,14 +30,27 @@
 			"import": "./dist/index.js",
 			"type": "./dist/index.d.ts"
 		},
+		"./router": {
+			"import": "./dist/router.js",
+			"types": "./dist/router.d.ts"
+		},
+		"./responses": {
+			"import": "./dist/responses.js",
+			"types": "./dist/responses.d.ts"
+		},
 		"./node-adapter": {
 			"import": "./dist/node-adapter.js",
 			"types": "./dist/node-adapter.d.ts"
 		}
 	},
+	"publishConfig": {
+		"directory": "./dist",
+		"access": "public"
+	},
 	"scripts": {
 		"prepublishOnly": "pnpm run build",
 		"build": "tsc",
+		"postbuild": "node scripts/build.ts",
 		"format": "dprint fmt",
 		"typecheck": "tsc --noEmit",
 		"lint:js": "oxlint --fix",
