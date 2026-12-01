@@ -4,7 +4,6 @@ trustPolicy: "no-downgrade"
 trustPolicyExclude:
 preferFrozenLockfile: true
 ignoreScripts: true
-ignoreDepScripts: true
 strictDepBuilds: true
 engineStrict: false
 ignorePnpmfile: true

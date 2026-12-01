@@ -8,12 +8,17 @@
 		"server"
 	],
 	"author": "madcampos",
-	"license": "LGPL-3.0-or-later",
+	"license": "LGPL-3.0",
 	"type": "module",
 	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "^26.4.0",
+			"onFail": "error"
+		},
 		"packageManager": {
 			"name": "pnpm",
-			"version": "^11.0.7",
+			"version": "^12.4.0",
 			"onFail": "error"
 		}
 	},
@@ -34,9 +39,13 @@
 		"typecheck": "tsc --noEmit",
 		"lint:js": "oxlint --fix",
 		"lint": "pnpm run typecheck && pnpm run lint:js",
+		"version": "npm version --sign-git-tag --message \"chore: update package version\"",
+		"postversion": "changelog --output \"docs/changelog\" --push --create-release",
+		"update": "update",
 		"test": "vitest"
 	},
 	"devDependencies": {
+		"@mad-c/config": "^4.2.1",
 		"@types/node": "^25.9.3",
 		"@vitest/coverage-v8": "^4.1.8",
 		"dprint": "^0.54.0",
