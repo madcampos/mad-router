@@ -1,6 +1,8 @@
 import { ErrorResponse, STATUS_CODES } from './responses.ts';
 
-export type RequestHandler = <Env extends Record<string, string | undefined> = Record<string, string | undefined>>(request: Request, env: Env) => Promise<Response> | Response;
+export type Env = Record<string, unknown>;
+// oxlint-disable-next-line typescript/no-unnecessary-type-parameters
+export type RequestHandler = <TEnv extends Env = Env>(request: Request, env: TEnv) => Promise<Response> | Response;
 
 export type HTTPMethod = 'DELETE' | 'GET' | 'HEAD' | 'OPTIONS' | 'PATCH' | 'POST' | 'PUT';
 
@@ -87,7 +89,8 @@ export class Router {
 		});
 	}
 
-	async fetch<Env extends Record<string, string | undefined> = Record<string, string | undefined>>(request: Request, env: Env) {
+	// oxlint-disable-next-line typescript/no-unnecessary-type-parameters
+	async fetch<TEnv extends Env = Env>(request: Request, env: TEnv) {
 		try {
 			const resolvedUrl = new URL(request.url);
 			// oxlint-disable-next-line typescript/consistent-type-assertions typescript/no-unsafe-type-assertion
